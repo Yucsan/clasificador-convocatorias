@@ -8,6 +8,6 @@ services:
     environment:
       OLLAMA_URL: http://host.docker.internal:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M}
-      PROMPT_VERSION: ${PROMPT_VERSION:-v2}
+      PROMPT_VERSION: ${PROMPT_VERSION:-v3}
     extra_hosts:
       - "host.docker.internal:host-gateway"

@@ -30,7 +30,7 @@ def obtener_clasificador() -> Clasificador:
             os.getenv("OLLAMA_MODEL", "hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M"),
             os.getenv("OLLAMA_URL", "http://localhost:11434"),
         )
-        _clasificador = Clasificador(llm, prompt=os.getenv("PROMPT_VERSION", "v2"))
+        _clasificador = Clasificador(llm, prompt=os.getenv("PROMPT_VERSION", "v3"))
     return _clasificador
 
 

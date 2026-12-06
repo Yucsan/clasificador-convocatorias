@@ -41,7 +41,7 @@ def _resumen_error(e: Exception) -> str:
 
 
 class Clasificador:
-    def __init__(self, llm: LLM, prompt: str = "v2", max_intentos: int = 2) -> None:
+    def __init__(self, llm: LLM, prompt: str = "v3", max_intentos: int = 2) -> None:
         if prompt not in PROMPTS:
             raise ValueError(f"prompt desconocido: {prompt}")
         self.llm = llm

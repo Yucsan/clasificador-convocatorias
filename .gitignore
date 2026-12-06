@@ -6,3 +6,4 @@ __pycache__/
 .env
 # Las predicciones de cada experimento son grandes; el resumen está en experimentos/experimentos.csv
 experimentos/predicciones/
+experimentos/*.log

@@ -1,0 +1,7 @@
+fecha,commit,modelo,prompt,n,acierto_total,acc_tipo_anuncio,acc_categoria,acc_sistema,acc_acceso,acc_personal,f1_macro_categoria,precision_puedo_presentarme,recall_puedo_presentarme,f1_puedo_presentarme,tasa_invalidas,reintentos,latencia_media_s,latencia_p95_s,duracion_total_s
+2026-12-06T17:53:03,9424d12,hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M,v1,80,0.0375,0.7,0.2125,0.1875,0.625,0.5,0.1515,0.913,0.8077,0.8571,0.3,0,13.8206,65.9132,1105.9948
+2026-12-06T18:28:27,9424d12,hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M,v2,80,0.1625,0.45,0.2875,0.2875,0.375,0.3875,0.2259,0.7879,0.5,0.6118,0.5,1,26.547,74.4305,2123.8284
+2026-12-06T18:35:54,04e15e3,hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M,v3,80,0.425,0.8625,0.575,0.6625,0.7625,0.8,0.3829,0.8654,0.8654,0.8654,0.1,0,5.5909,8.7293,447.3534
+2026-12-06T18:49:43,04e15e3,hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M,v1,80,0.3875,0.8625,0.425,0.8375,0.775,0.8375,0.331,0.9038,0.9038,0.9038,0.1375,1,10.3625,17.6461,829.0841
+2026-12-06T19:04:23,04e15e3,hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M,v2,80,0.55,0.8375,0.625,0.775,0.7375,0.7875,0.5835,0.88,0.8462,0.8627,0.1125,9,10.9982,16.585,879.9117
+2026-12-06T19:19:52,04e15e3,hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M,v3,80,0.625,0.9375,0.7375,0.875,0.825,0.8875,0.6319,0.8947,0.9808,0.9358,0.0125,6,11.6054,19.1567,928.4886

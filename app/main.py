@@ -41,7 +41,8 @@ async def registrar_peticion(request: Request, call_next):
     respuesta = await call_next(request)
     ms = (time.perf_counter() - inicio) * 1000
     PETICIONES.labels(request.url.path, str(respuesta.status_code)).inc()
-    if request.url.path == "/clasificar":
+    # Solo peticiones que llegan al LLM: un 422 (entrada inválida) no mide la latencia del clasificador.
+    if request.url.path == "/clasificar" and respuesta.status_code != 422:
         LATENCIA.observe(ms / 1000)
     respuesta.headers["x-request-id"] = id_peticion
     log.info(

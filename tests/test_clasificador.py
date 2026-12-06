@@ -77,3 +77,33 @@ def test_prompt_desconocido():
 )
 def test_regla_puedo_presentarme(tipo, acceso, esperado):
     assert puedo_presentarme({"tipo_anuncio": tipo, "acceso": acceso}) is esperado
+
+
+def test_texto_que_no_es_un_anuncio_de_empleo():
+    llm = LLMFalso(
+        [
+            respuesta_json(
+                tipo_anuncio="otro",
+                categoria="no_consta",
+                sistema="no_consta",
+                acceso="no_consta",
+                personal="no_consta",
+            )
+        ]
+    )
+    r = Clasificador(llm, prompt="v4").clasificar("Se informa del corte de agua en la calle Mayor el lunes.")
+    assert r.clasificacion.tipo_anuncio == "otro"
+    assert puedo_presentarme(r.clasificacion.etiquetas()) is False
+
+
+def test_los_ejemplos_del_prompt_v4_no_salen_del_conjunto_de_validacion():
+    """Los ejemplos few-shot son inventados: ninguna plaza de ejemplo aparece en los anuncios evaluados."""
+    import json
+    from pathlib import Path
+
+    from app.esquema import normalizar
+
+    ruta = Path(__file__).resolve().parents[1] / "data" / "validacion.jsonl"
+    textos = [normalizar(json.loads(linea)["texto"]) for linea in ruta.read_text(encoding="utf-8").splitlines()]
+    for plaza in ("Guía de Museo", "Delineante", "corte de agua"):
+        assert not any(normalizar(plaza) in t for t in textos), plaza

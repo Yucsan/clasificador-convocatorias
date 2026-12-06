@@ -20,7 +20,7 @@ ERRORES = Counter(
 REINTENTOS = Counter("clasificador_reintentos_total", "Reintentos por respuesta inválida del LLM", registry=REGISTRO)
 LATENCIA = Histogram(
     "clasificador_latencia_segundos",
-    "Latencia de /clasificar (incluye la llamada al LLM)",
+    "Latencia de /clasificar (incluye la llamada al LLM; no cuenta las peticiones rechazadas con 422)",
     buckets=(0.1, 0.5, 1, 2, 5, 10, 20, 40, 80),
     registry=REGISTRO,
 )

@@ -13,7 +13,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
-TipoAnuncio = Literal["convocatoria", "modificacion"]
+TipoAnuncio = Literal["convocatoria", "modificacion", "otro"]
 Categoria = Literal[
     "peon_limpieza_subalterno",
     "oficios_mantenimiento",

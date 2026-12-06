@@ -68,3 +68,19 @@ def test_metrics_cuenta_peticiones_y_errores(cliente):
     assert 'clasificador_peticiones_total{estado="502",ruta="/clasificar"}' in texto
     assert 'clasificador_errores_total{tipo="llm_invalido"}' in texto
     assert "clasificador_latencia_segundos_bucket" in texto
+
+
+def _cuenta_latencia(c) -> float:
+    for linea in c.get("/metrics").text.splitlines():
+        if linea.startswith("clasificador_latencia_segundos_count"):
+            return float(linea.split()[-1])
+    return 0.0
+
+
+def test_422_no_cuenta_en_la_latencia(cliente):
+    c = cliente(LLMFalso([respuesta_json()]))
+    antes = _cuenta_latencia(c)
+    c.post("/clasificar", json={"texto": "hola"})
+    assert _cuenta_latencia(c) == antes
+    c.post("/clasificar", json={"texto": TEXTO})
+    assert _cuenta_latencia(c) == antes + 1

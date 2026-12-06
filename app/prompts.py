@@ -56,7 +56,57 @@ V3 = V2.replace(
     '"plaza de" o "puesto de"). No inventes ni traduzcas el nombre.',
 )
 
-PROMPTS: dict[str, str] = {"v1": V1, "v2": V2, "v3": V3}
+# v4 = v3 + reglas y ejemplos para los fallos medidos con v3 (README, "Errores más frecuentes"):
+# anuncios con varias plazas, valores supuestos cuando el texto no los dice, la palabra "Administración"
+# de la escala, informática clasificada como técnico y textos que no son anuncios de empleo.
+# Los ejemplos son INVENTADOS (no salen del conjunto de validación) para no contaminar la evaluación.
+V4 = (
+    V3.replace(
+        "- modificacion: rectifica, corrige, amplía o deja sin efecto un anuncio anterior.",
+        "- modificacion: rectifica, corrige, amplía o deja sin efecto un anuncio anterior.\n"
+        "- otro: el texto no es un anuncio de empleo público (en ese caso, todo lo demás es no_consta).",
+    )
+    .replace(
+        "- informatica: técnico/a informático/a, sistemas, programación.",
+        '- informatica: cualquier plaza de informática, sistemas o programación, aunque se llame "técnico".',
+    )
+    .replace(
+        f"\n{_FORMATO}",
+        """
+REGLAS IMPORTANTES
+1. Lee TODAS las plazas antes de responder. Si hay plazas de categorías distintas, categoria = varias.
+   Si tienen turnos distintos, acceso = mixto. Si tienen sistemas distintos, sistema = varios.
+2. No supongas nada: si el texto no dice el sistema, el turno o el tipo de personal, usa no_consta.
+3. "Escala de Administración General/Especial" aparece en casi todas las plazas: NO significa que la
+   plaza sea administrativa. Decide la categoría por el nombre de la plaza.
+
+EJEMPLOS (inventados)
+Anuncio: ...para proveer: Una plaza de Guía de Museo de la plantilla de personal laboral fijo, por el
+sistema de concurso, en turno libre. Dos plazas de Ordenanza, pertenecientes a la escala de Administración
+General, subescala Subalterna, por el sistema de oposición, en turno de promoción interna.
+JSON: {"tipo_anuncio": "convocatoria", "categoria": "varias", "sistema": "varios", "acceso": "mixto",
+"personal": "mixto", "plaza": "Guía de Museo"}
+
+Anuncio: ...se ha publicado anuncio de rectificación de las bases de la convocatoria para proveer varias
+plazas. Se abre un nuevo plazo de presentación de instancias.
+JSON: {"tipo_anuncio": "modificacion", "categoria": "no_consta", "sistema": "no_consta",
+"acceso": "no_consta", "personal": "no_consta", "plaza": ""}
+
+Anuncio: ...para proveer: Una plaza de Delineante, perteneciente a la escala de Administración Especial,
+subescala Técnica, por el sistema de oposición, en turno libre.
+JSON: {"tipo_anuncio": "convocatoria", "categoria": "tecnico", "sistema": "oposicion", "acceso": "libre",
+"personal": "funcionario", "plaza": "Delineante"}
+
+Anuncio: Se informa del corte de agua en la calle Mayor el lunes de 9 a 13 horas.
+JSON: {"tipo_anuncio": "otro", "categoria": "no_consta", "sistema": "no_consta", "acceso": "no_consta",
+"personal": "no_consta", "plaza": ""}
+
+"""
+        + _FORMATO,
+    )
+)
+
+PROMPTS: dict[str, str] = {"v1": V1, "v2": V2, "v3": V3, "v4": V4}
 
 
 def mensaje_usuario(texto: str, titulo: str = "") -> str:

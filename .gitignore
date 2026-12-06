@@ -7,3 +7,5 @@ __pycache__/
 # Las predicciones de cada experimento son grandes; el resumen está en experimentos/experimentos.csv
 experimentos/predicciones/
 experimentos/*.log
+# Documentos de trabajo que no se publican
+docs/PLAN_WEB_PUBLICA.md

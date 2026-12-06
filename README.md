@@ -25,7 +25,7 @@ Con eso, una regla de negocio fija (no la decide el LLM) responde **¿puedo pres
 ## Arquitectura
 
 ```
-anuncio ──► POST /clasificar ──► prompt (v1 | v2 | v3) ──► Ollama (Qwen2.5, CPU)
+anuncio ──► POST /clasificar ──► prompt (v1 … v4) ──► Ollama (Qwen2.5, CPU)
                                                          │  salida restringida a JSON Schema
                                                          ▼
                                  guardrails Pydantic ◄── JSON
@@ -58,6 +58,8 @@ Datos completos en [`experimentos/experimentos.csv`](experimentos/experimentos.c
 | Qwen2.5 3B | v1 | 39 % | 42 % | 0,33 | 78 % | 90 % / 90 % | 14 % | 10,4 s |
 | Qwen2.5 3B | v2 | 55 % | 62 % | 0,58 | 74 % | 88 % / 85 % | 11 % | 11,0 s |
 | **Qwen2.5 3B** | **v3** | **62 %** | **74 %** | **0,63** | **82 %** | **89 % / 98 %** | **1 %** | **11,6 s** |
+| Qwen2.5 1.5B | v4 | 29 % | 56 % | 0,45 | 81 % | 83 % / 100 % | 0 % | 5,5 s |
+| Qwen2.5 3B | v4 | 46 % | 69 % | 0,54 | 89 % | 92 % / 87 % | 0 % | 9,9 s |
 
 Una respuesta rechazada por el guardrail cuenta como fallo en todas las métricas.
 
@@ -71,6 +73,13 @@ Una respuesta rechazada por el guardrail cuenta como fallo en todas las métrica
    el doble de rápido.
 3. **Para el uso real ("¿me puedo presentar?")**, 3B + v3 encuentra el 98 % de las convocatorias abiertas
    (recall), con un 89 % de precisión.
+4. **Arreglar los casos que ves no es lo mismo que mejorar (v4, descartado).** v4 añade a v3 tres reglas y
+   cuatro ejemplos *inventados* para los fallos de abajo. En 4 casos difíciles escritos a mano, v4 acierta
+   más que v3 (varias plazas, turnos mixtos, textos que no son de empleo). Pero en los 80 anuncios reales el
+   acierto total **baja del 62 % al 46 %**: el modelo sobregeneraliza los ejemplos. Marca como
+   `modificacion` 10 convocatorias que solo mencionan que sus bases "fueron rectificadas", llama
+   `funcionario` a 13 plazas laborales y pone `varias` a anuncios con varias plazas de la misma categoría.
+   **El prompt por defecto sigue siendo v3.**
 
 **Errores más frecuentes de 3B + v3** (de `experimentos/predicciones/`):
 
@@ -82,8 +91,9 @@ Una respuesta rechazada por el guardrail cuenta como fallo en todas las métrica
 - No reconoce 4 de los 6 anuncios de **modificación** (rectificaciones de bases).
 - Las 2 plazas de **informática** las clasifica como `tecnico`.
 
-Siguientes pasos posibles: ejemplos *few-shot* con esos casos, separar un conjunto de test que no se use
-para ajustar prompts y probar un modelo de 7–9B en una máquina con GPU.
+Siguientes pasos posibles: devolver una **lista de plazas** por anuncio en vez de una categoría `varias`,
+separar un conjunto de test que no se use para ajustar prompts y probar un modelo de 7–9B en una máquina
+con GPU.
 
 ## Uso
 
@@ -102,7 +112,7 @@ curl -X POST localhost:8000/clasificar -H "Content-Type: application/json" \
 
 Con Docker (usa el Ollama del equipo anfitrión): `docker compose up --build`.
 
-Variables: `OLLAMA_URL`, `OLLAMA_MODEL`, `PROMPT_VERSION` (v1, v2 o v3) y `LOG_LEVEL`.
+Variables: `OLLAMA_URL`, `OLLAMA_MODEL`, `PROMPT_VERSION` (v1 a v4; por defecto v3) y `LOG_LEVEL`.
 
 ### Evaluación
 

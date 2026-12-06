@@ -1,0 +1,9 @@
+.venv
+.git
+data
+experimentos
+tests
+scripts
+*.md
+*.txt
+!requirements.txt

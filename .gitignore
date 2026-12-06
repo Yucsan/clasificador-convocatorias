@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+# Las predicciones de cada experimento son grandes; el resumen está en experimentos/experimentos.csv
+experimentos/predicciones/

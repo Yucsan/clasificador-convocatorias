@@ -1,0 +1,13 @@
+# La API corre en Docker y usa el Ollama instalado en el propio equipo (host.docker.internal).
+services:
+  api:
+    build: .
+    container_name: clasificador-convocatorias
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M}
+      PROMPT_VERSION: ${PROMPT_VERSION:-v2}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
